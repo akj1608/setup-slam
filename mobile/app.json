@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Setup Slam",
+    "slug": "setup-slam",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "setup-slam",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#08080d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.setups-slam.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Setup Slam needs camera access to photograph your desk setup.",
+        "NSPhotoLibraryUsageDescription": "Setup Slam needs photo library access to analyze your desk setup."
+      }
+    },
+    "android": {
+      "package": "com.setups_slam.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#08080d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Setup Slam needs access to your photos to analyze your desk setup.",
+          "cameraPermission": "Setup Slam needs camera access to photograph your desk setup."
+        }
+      ]
+    ],
+    "extra": {
+      "apiUrl": "http://localhost:3001"
+    }
+  }
+}

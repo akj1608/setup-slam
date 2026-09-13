@@ -1,0 +1,30 @@
+path: ""
+command: docker compose up --build
+port: 3001
+debug: false
+generateGithubActions: false
+containerName: setup-slam
+networkName: keploy-network
+buildDelay: 60
+cmdType: docker
+keployContainer: keploy-v3
+keployNetwork: keploy-network
+record:
+  filters:
+    - path: "/api/auth/google"
+    - path: "/api/auth/github"
+    - path: "/api/auth/x"
+test:
+  delay: 10
+  apiTimeout: 15
+  ignoreOrdering: true
+  mocking: true
+  globalNoise:
+    global:
+      header:
+        Date: []
+        Etag: []
+      body:
+        origin: []
+# Record: npm run keploy:record  then hit /api/health, /api/auth/providers
+# Replay:  npm run keploy:test

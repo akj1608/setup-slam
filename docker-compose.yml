@@ -1,0 +1,16 @@
+services:
+  setup-slam:
+    build: .
+    container_name: setup-slam
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      PUBLIC_URL: http://localhost:3001
+    networks:
+      - keploy-network
+
+networks:
+  keploy-network:
+    external: true
